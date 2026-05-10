@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-glow: #FF1E1E;
+  --secondary-glow: #B80D0D;
+  --bg-color: #0D0D0D;
+  --panel-bg: #1A1A1A;
+  --text-primary: #F2F2F2;
+  --text-secondary: #A0A0A0;
+  --accent-color: #FF1E1E;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .bebas {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 2px;
+}
+
+/* Utilities */
+.glass-panel {
+  background: rgba(26, 26, 26, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 30, 30, 0.15);
+}
+
+.text-red-accent {
+  color: #FF1E1E;
+}
+
+.text-white {
+  color: #F2F2F2;
+}
+
+/* Futuristic Cut-Corner Buttons */
+.btn {
+  padding: 14px 28px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  border: none;
+  position: relative;
+  background: transparent;
+  color: white;
+  z-index: 1;
+}
+
+/* Background for the button clip-path */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.3s ease;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 1px; left: 1px; right: 1px; bottom: 1px;
+  background: #0A0A0A;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  z-index: -1;
+  transition: all 0.3s ease;
+}
+
+.btn-primary::after {
+  background-color: #FF1E1E;
+}
+
+.btn-primary:hover {
+  filter: drop-shadow(0 0 10px rgba(255, 30, 30, 0.6));
+}
+
+.btn-primary:hover::before {
+  background: rgba(255, 30, 30, 0.15);
+}
+
+/* Outline button using a smaller inner polygon */
+.btn-outline::before {
+  content: '';
+  position: absolute;
+  top: 1px; left: 1px; right: 1px; bottom: 1px;
+  background: #0D0D0D;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  z-index: -1;
+  transition: all 0.3s ease;
+}
+
+.btn-outline::after {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-outline:hover::before {
+  background: rgba(255, 30, 30, 0.1);
+}
+.btn-outline:hover::after {
+  background-color: rgba(255, 30, 30, 0.5);
+}
+
+.container {
+  max-width: 1800px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.app-container {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.app-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.8) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.parallax-bg {
+  position: fixed;
+  top: -150px;
+  left: 0;
+  width: 100%;
+  height: 130vh;
+  background-image: url('/bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.particle-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(255, 30, 30, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 30, 30, 0.03) 0%, transparent 50%);
+  z-index: -1;
+  pointer-events: none;
+  animation: pulseBg 10s infinite alternate ease-in-out;
+}
+
+.scanline-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 99999;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+/* Advanced CSS Text Glitch System */
+.glitch {
+  position: relative;
+  color: white;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 rgba(255, 30, 30, 0.8);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 7s infinite linear alternate-reverse;
+  opacity: 0.6;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: 2px 0 rgba(255, 100, 50, 0.6);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim2 9s infinite linear alternate-reverse;
+  opacity: 0.4;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(29px, 9999px, 10px, 0); }
+  20% { clip: rect(89px, 9999px, 42px, 0); }
+  40% { clip: rect(10px, 9999px, 80px, 0); }
+  60% { clip: rect(60px, 9999px, 15px, 0); }
+  80% { clip: rect(3px, 9999px, 99px, 0); }
+  100% { clip: rect(50px, 9999px, 45px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(50px, 9999px, 10px, 0); }
+  20% { clip: rect(3px, 9999px, 40px, 0); }
+  40% { clip: rect(80px, 9999px, 2px, 0); }
+  60% { clip: rect(10px, 9999px, 85px, 0); }
+  80% { clip: rect(60px, 9999px, 4px, 0); }
+  100% { clip: rect(29px, 9999px, 50px, 0); }
+}

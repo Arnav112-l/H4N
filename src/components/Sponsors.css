@@ -1,0 +1,38 @@
+.sponsors-section {
+  padding-top: 150px;
+  padding-bottom: 150px;
+  margin-bottom: 100px;
+  overflow: hidden;
+}
+
+.marquee-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 60px;
+  background: rgba(13, 13, 13, 0.4);
+  border-top: 1px solid rgba(255, 30, 30, 0.1);
+  border-bottom: 1px solid rgba(255, 30, 30, 0.1);
+  padding: 40px 0;
+}
+
+.marquee-content {
+  display: flex;
+  gap: 80px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.sponsor-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 4px;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.sponsor-logo:hover {
+  color: var(--text-primary);
+  text-shadow: 0 0 20px rgba(255, 30, 30, 0.5);
+}

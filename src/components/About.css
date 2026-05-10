@@ -1,0 +1,173 @@
+.about-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 120px;
+  padding-top: 150px;
+  padding-bottom: 60px;
+  margin-bottom: 120px;
+  position: relative;
+  align-items: center;
+}
+
+.section-label {
+  color: #FF1E1E;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-size: 6rem;
+  line-height: 0.9;
+  margin-bottom: 30px;
+}
+
+.about-desc {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 50px;
+}
+
+.about-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 600px;
+}
+
+.feature-card {
+  background: rgba(26, 26, 26, 0.4);
+  border: 1px solid rgba(255, 30, 30, 0.2);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  background: rgba(255, 30, 30, 0.1);
+  border-color: rgba(255, 30, 30, 0.5);
+  transform: translateY(-5px);
+}
+
+.feature-card span {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 1px;
+  font-size: 1.6rem;
+}
+
+.about-right {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.panel-tech {
+  background: rgba(13, 13, 13, 0.8);
+  border: 1px solid rgba(255, 30, 30, 0.2);
+  border-radius: 12px;
+  padding: 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Corner accents for tech panels */
+.panel-tech::before, .panel-tech::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #FF1E1E;
+  pointer-events: none;
+}
+.panel-tech::before {
+  top: 0; left: 0;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 12px;
+}
+.panel-tech::after {
+  bottom: 0; right: 0;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 12px;
+}
+
+.mission-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mission-content h3, .why-card h3 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.mission-content p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 350px;
+}
+
+.globe-icon {
+  color: #FF1E1E;
+  filter: drop-shadow(0 0 20px rgba(255, 30, 30, 0.6));
+  animation: pulseGlobe 3s infinite alternate;
+}
+
+@keyframes pulseGlobe {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  100% { transform: scale(1.05); opacity: 1; }
+}
+
+.why-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.why-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.why-icon {
+  color: #FF1E1E;
+  margin-top: 2px;
+}
+
+.why-text h4 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.why-text p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .about-section {
+    grid-template-columns: 1fr;
+  }
+  .mission-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .mission-content p {
+    max-width: 100%;
+  }
+}
