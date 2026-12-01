@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useMotionValue } from 'framer-motion';
 import { ArrowRight, Users } from 'lucide-react';
 import './Hero.css';
 
@@ -22,15 +22,14 @@ const Hero = () => {
     y.set(0);
   };
 
-  const rotateX = useTransform(y, [-20, 20], [10, -10]);
-  const rotateY = useTransform(x, [-20, 20], [-10, 10]);
-
   return (
     <section 
       className="hero container" 
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      role="banner"
+      aria-label="ANTIIGRAVITY Hackathon hero section"
     >
       <div className="hero-content">
         <motion.div 
@@ -39,7 +38,7 @@ const Hero = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <span className="dot"></span>
+          <span className="dot" aria-hidden="true"></span>
           <span className="text-red-accent">SYSTEM ONLINE</span> 
         </motion.div>
 
@@ -69,14 +68,14 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1 }}
         >
-          <button className="btn btn-primary">
-            Join Now <ArrowRight size={18} />
+          <button className="btn btn-primary" aria-label="Join ANTIIGRAVITY hackathon now">
+            Join Now <ArrowRight size={18} aria-hidden="true" />
           </button>
-          <button className="btn btn-primary">
-            Become Partner <Users size={18} />
+          <button className="btn btn-primary" aria-label="Become a partner">
+            Become Partner <Users size={18} aria-hidden="true" />
           </button>
-          <button className="btn btn-primary">
-            Explore More <ArrowRight size={18} />
+          <button className="btn btn-primary" aria-label="Explore more about the hackathon">
+            Explore More <ArrowRight size={18} aria-hidden="true" />
           </button>
         </motion.div>
       </div>

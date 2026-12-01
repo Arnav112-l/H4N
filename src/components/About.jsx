@@ -1,4 +1,3 @@
-import React from 'react';
 import { Target, Code, Users, Rocket, Globe, Zap, Unlock, Lightbulb, Trophy } from 'lucide-react';
 import { motion } from 'framer-motion';
 import './About.css';

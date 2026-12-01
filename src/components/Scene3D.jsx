@@ -9,17 +9,25 @@ const CONNECT_DIST = 3.5;
 const SPREAD       = 18;
 
 function generateNetwork() {
-  const nodes = Array.from({ length: NODE_COUNT }, (_, i) => ({
-    id: i,
-    pos: new THREE.Vector3(
-      (Math.random() - 0.5) * SPREAD,
-      (Math.random() - 0.5) * SPREAD * 0.6,
-      (Math.random() - 0.5) * SPREAD * 0.7
-    ),
-    size: 0.04 + Math.random() * 0.06,
-    speed: 0.5 + Math.random(),
-    phase: Math.random() * Math.PI * 2
-  }));
+  const nodes = Array.from({ length: NODE_COUNT }, (_, i) => {
+    const r1 = Math.random();
+    const r2 = Math.random();
+    const r3 = Math.random();
+    const r4 = Math.random();
+    const r5 = Math.random();
+    const r6 = Math.random();
+    return {
+      id: i,
+      pos: new THREE.Vector3(
+        (r1 - 0.5) * SPREAD,
+        (r2 - 0.5) * SPREAD * 0.6,
+        (r3 - 0.5) * SPREAD * 0.7
+      ),
+      size: 0.04 + r4 * 0.06,
+      speed: 0.5 + r5,
+      phase: r6 * Math.PI * 2
+    };
+  });
 
   const edges = [];
   for (let i = 0; i < NODE_COUNT; i++) {
@@ -27,7 +35,8 @@ function generateNetwork() {
     for (let j = i + 1; j < NODE_COUNT; j++) {
       const d = nodes[i].pos.distanceTo(nodes[j].pos);
       if (d < CONNECT_DIST) {
-        connections.push({ from: nodes[i].pos, to: nodes[j].pos, dist: d });
+        const delay = Math.random();
+        connections.push({ from: nodes[i].pos, to: nodes[j].pos, dist: d, delay });
       }
     }
     // Sort by closest to get clean mesh
@@ -84,11 +93,10 @@ function CoreNetwork() {
   const { nodes, edges } = useMemo(() => generateNetwork(), []);
 
   // Prep positions and colors for single buffer render (Fast performance)
-  const { edgePositions, edgeColors, nodePos, nodeCol } = useMemo(() => {
+  const { edgePositions, edgeColors, nodePos } = useMemo(() => {
     const ep = new Float32Array(edges.length * 6);
     const ec = new Float32Array(edges.length * 6);
     const np = new Float32Array(nodes.length * 3);
-    const nc = new Float32Array(nodes.length * 3);
 
     edges.forEach(({ from, to }, i) => {
       ep[i * 6 + 0] = from.x; ep[i * 6 + 1] = from.y; ep[i * 6 + 2] = from.z;
@@ -101,10 +109,9 @@ function CoreNetwork() {
 
     nodes.forEach((n, i) => {
       np[i * 3] = n.pos.x; np[i * 3 + 1] = n.pos.y; np[i * 3 + 2] = n.pos.z;
-      nc[i * 3] = 1; nc[i * 3 + 1] = 0.2; nc[i * 3 + 2] = 0.2;
     });
 
-    return { edgePositions: ep, edgeColors: ec, nodePos: np, nodeCol: nc };
+    return { edgePositions: ep, edgeColors: ec, nodePos: np };
   }, [edges, nodes]);
 
   useFrame(({ clock, camera }) => {
@@ -123,7 +130,7 @@ function CoreNetwork() {
 
   // Subset of edges to get racing pulses (performance cap)
   const activePulses = useMemo(() => {
-    return edges.slice(0, 100).map((e, i) => ({ ...e, id: i, delay: Math.random() }));
+    return edges.slice(0, 100).map((e, i) => ({ ...e, id: i }));
   }, [edges]);
 
   return (
@@ -172,18 +179,21 @@ function CoreNetwork() {
   );
 }
 
+// Generate ambient space positions once outside component
+const generateAmbientPositions = (count) => {
+  const arr = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    arr[i * 3]     = (Math.random() - 0.5) * 40;
+    arr[i * 3 + 1] = (Math.random() - 0.5) * 40;
+    arr[i * 3 + 2] = (Math.random() - 0.5) * 40;
+  }
+  return arr;
+};
+
 // ── Ambient Space System ───────────────────────────────────────────────────────
 function AmbientSpace() {
   const count = 1500;
-  const pos = useMemo(() => {
-    const arr = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      arr[i * 3]     = (Math.random() - 0.5) * 40;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 40;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 40;
-    }
-    return arr;
-  }, []);
+  const pos = useMemo(() => generateAmbientPositions(count), [count]);
 
   return (
     <points>
@@ -202,29 +212,72 @@ function AmbientSpace() {
 }
 
 // ── Ultimate Canvas Wrapper ────────────────────────────────────────────────────
-const Scene3D = () => (
-  <div style={{
-    position: 'fixed',
-    inset: 0,
-    zIndex: -5,
-    pointerEvents: 'none',
-    background: '#000',
-  }}>
-    <div style={{
-      position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none',
-      background: 'radial-gradient(ellipse 90% 90% at 50% 50%, transparent 20%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.95) 100%)',
-    }} />
+const Scene3D = () => {
+  // Check WebGL support once at initialization
+  const webGLSupported = React.useMemo(() => {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    return !!gl;
+  }, []);
 
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
-      <color attach="background" args={['#000000']} />
-      <fog attach="fog" args={['#000000', 5, 16]} />
-      <ambientLight intensity={0.5} />
-      <pointLight position={[0, 5, 5]} color="#FF1E1E" intensity={10} />
-      
-      <AmbientSpace />
-      <CoreNetwork />
-    </Canvas>
-  </div>
-);
+  const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(() => {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  React.useEffect(() => {
+    // Check for reduced motion preference
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    
+    const handleChange = (e) => setPrefersReducedMotion(e.matches);
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  // Fallback for no WebGL or reduced motion
+  if (!webGLSupported || prefersReducedMotion) {
+    return (
+      <div 
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: -5,
+          pointerEvents: 'none',
+          background: 'radial-gradient(ellipse at center, #1a0000 0%, #000000 100%)',
+        }}
+        role="presentation"
+        aria-hidden="true"
+      />
+    );
+  }
+
+  return (
+    <div 
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: -5,
+        pointerEvents: 'none',
+        background: '#000',
+      }}
+      role="presentation"
+      aria-hidden="true"
+    >
+      <div style={{
+        position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none',
+        background: 'radial-gradient(ellipse 90% 90% at 50% 50%, transparent 20%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.95) 100%)',
+      }} />
+
+      <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+        <color attach="background" args={['#000000']} />
+        <fog attach="fog" args={['#000000', 5, 16]} />
+        <ambientLight intensity={0.5} />
+        <pointLight position={[0, 5, 5]} color="#FF1E1E" intensity={10} />
+        
+        <AmbientSpace />
+        <CoreNetwork />
+      </Canvas>
+    </div>
+  );
+};
 
 export default Scene3D;

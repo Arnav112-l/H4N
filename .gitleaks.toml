@@ -1,0 +1,5 @@
+[extend]
+useDefault = true
+
+# Additional custom rules can be added here if needed
+# See https://github.com/gitleaks/gitleaks for configuration options
