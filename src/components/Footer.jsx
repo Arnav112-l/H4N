@@ -1,17 +1,11 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import terrainImg from '../assets/footer-terrain.png';
 import './Footer.css';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.1 } }
-};
-
 const Footer = () => {
   return (
-    <footer className="footer-section" id="contact">
+    <footer className="footer-section" id="contact" role="contentinfo">
       <div className="footer-container-custom container">
         <div className="footer-top" style={{justifyContent: 'center'}}>
           <motion.div 
@@ -30,8 +24,9 @@ const Footer = () => {
                 style={{ marginTop: '20px' }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                aria-label="Register now for ANTIIGRAVITY hackathon"
               >
-                REGISTER NOW <ArrowUpRight size={16} />
+                REGISTER NOW <ArrowUpRight size={16} aria-hidden="true" />
               </motion.button>
             </div>
           </motion.div>
@@ -48,17 +43,17 @@ const Footer = () => {
           <div className="footer-motto text-red-accent bebas">
             BREAK <span className="text-secondary">&gt;</span> LIMITS <span className="text-secondary">&gt;</span> CREATE
           </div>
-          <div className="footer-links">
-            <a href="#">Privacy Policy</a>
-            <span className="sep">|</span>
-            <a href="#">Terms</a>
-          </div>
+          <nav className="footer-links" aria-label="Footer navigation">
+            <a href="#privacy">Privacy Policy</a>
+            <span className="sep" aria-hidden="true">|</span>
+            <a href="#terms">Terms</a>
+          </nav>
         </motion.div>
       </div>
 
       {/* Terrain Environment Graphic */}
-      <div className="footer-terrain-wrapper">
-        <img src={terrainImg} alt="Cyberpunk Terrain" className="footer-terrain-img" />
+      <div className="footer-terrain-wrapper" aria-hidden="true">
+        <img src={terrainImg} alt="Digital wireframe terrain visualization" className="footer-terrain-img" />
         <div className="terrain-blend-top"></div>
       </div>
     </footer>

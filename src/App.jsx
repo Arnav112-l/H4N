@@ -1,5 +1,3 @@
-import React from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Sponsors from './components/Sponsors';
@@ -14,9 +12,6 @@ import SocialSidebar from './components/SocialSidebar';
 import Scene3D from './components/Scene3D';
 
 function App() {
-  const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 5000], [0, 500]); // Parallax effect
-
   return (
     <>
       <Scene3D />

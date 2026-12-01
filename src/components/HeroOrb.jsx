@@ -1,4 +1,4 @@
-import React, { useRef, useMemo } from 'react';
+import { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
@@ -12,23 +12,33 @@ const MAX_EDGES     = 80;
 // ── Generate network geometry ────────────────────────────
 function buildNetwork() {
   // Nodes
-  const nodes = Array.from({ length: NODE_COUNT }, (_, i) => ({
-    id: i,
-    pos: new THREE.Vector3(
-      (Math.random() - 0.5) * SPREAD * 2,
-      (Math.random() - 0.5) * SPREAD,
-      (Math.random() - 0.5) * SPREAD,
-    ),
-    size:  0.04 + Math.random() * 0.08,
-    color: Math.random() > 0.75 ? '#ffffff' : '#FF1E1E',
-  }));
+  const nodes = Array.from({ length: NODE_COUNT }, (_, i) => {
+    const r1 = Math.random();
+    const r2 = Math.random();
+    const r3 = Math.random();
+    const r4 = Math.random();
+    const r5 = Math.random();
+    return {
+      id: i,
+      pos: new THREE.Vector3(
+        (r1 - 0.5) * SPREAD * 2,
+        (r2 - 0.5) * SPREAD,
+        (r3 - 0.5) * SPREAD,
+      ),
+      size:  0.04 + r4 * 0.08,
+      color: r5 > 0.75 ? '#ffffff' : '#FF1E1E',
+      phaseSeed: r5,
+    };
+  });
 
   // Edges — connect nearby nodes, cap total
   const edges = [];
   for (let i = 0; i < nodes.length && edges.length < MAX_EDGES; i++) {
     for (let j = i + 1; j < nodes.length && edges.length < MAX_EDGES; j++) {
       if (nodes[i].pos.distanceTo(nodes[j].pos) < CONNECT_DIST) {
-        edges.push({ from: i, to: j, progress: Math.random() });
+        const progress = Math.random();
+        const colorSeed = Math.random();
+        edges.push({ from: i, to: j, progress, colorSeed });
       }
     }
   }
@@ -37,13 +47,14 @@ function buildNetwork() {
 }
 
 // ── Pulsing signal dot on an edge ───────────────────────
-function SignalPulse({ from, to, initialProgress }) {
+function SignalPulse({ from, to, initialProgress, colorSeed }) {
   const ref = useRef();
   const progress = useRef(initialProgress);
-  const color = useMemo(() => (Math.random() > 0.5 ? '#FF1E1E' : '#FF6666'), []);
+  const color = useMemo(() => (colorSeed > 0.5 ? '#FF1E1E' : '#FF6666'), [colorSeed]);
+  const speedMult = useMemo(() => 0.3 + colorSeed * 0.1, [colorSeed]);
 
   useFrame((_, delta) => {
-    progress.current = (progress.current + delta * (0.3 + Math.random() * 0.1)) % 1;
+    progress.current = (progress.current + delta * speedMult) % 1;
     if (ref.current) {
       ref.current.position.lerpVectors(from, to, progress.current);
     }
@@ -58,9 +69,9 @@ function SignalPulse({ from, to, initialProgress }) {
 }
 
 // ── Single node sphere ───────────────────────────────────
-function Node({ position, size, color }) {
+function Node({ position, size, color, phaseSeed }) {
   const ref = useRef();
-  const phase = useMemo(() => Math.random() * Math.PI * 2, []);
+  const phase = useMemo(() => phaseSeed * Math.PI * 2, [phaseSeed]);
 
   useFrame(({ clock }) => {
     if (ref.current) {
@@ -119,7 +130,7 @@ function NeuralNetwork() {
 
         {/* Nodes */}
         {nodes.map((n) => (
-          <Node key={n.id} position={n.pos} size={n.size} color={n.color} />
+          <Node key={n.id} position={n.pos} size={n.size} color={n.color} phaseSeed={n.phaseSeed} />
         ))}
 
         {/* Signal pulses — one per edge */}
@@ -129,6 +140,7 @@ function NeuralNetwork() {
             from={nodes[e.from].pos}
             to={nodes[e.to].pos}
             initialProgress={e.progress}
+            colorSeed={e.colorSeed}
           />
         ))}
       </group>
