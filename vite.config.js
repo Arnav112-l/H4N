@@ -7,7 +7,7 @@ export default defineConfig({
   base: '/hackathon-site/',
   test: {
     globals: true,
-    environment: 'jsdom',
+    environment: 'happy-dom',
     setupFiles: './src/test/setup.js',
     css: true,
     coverage: {
